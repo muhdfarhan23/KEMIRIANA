@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemiriana – Pure Candlenut Oil</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EAC8;
+    --cream: #FAF6ED;
+    --dark: #1A1410;
+    --brown: #3D2B1F;
+    --text: #2C1F14;
+    --muted: #7A6652;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(250,246,237,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--brown); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: #fff;
+    padding: 0.55rem 1.6rem; border-radius: 0;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--brown); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5% 5% 5% 8%;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 2.5rem; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--brown); margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.92rem; line-height: 1.8; color: var(--muted);
+    max-width: 380px; margin-bottom: 3rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .btn-primary {
+    background: var(--brown); color: #fff;
+    padding: 1rem 2.5rem; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+    border: 1px solid var(--brown);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-ghost {
+    color: var(--brown); font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-badges {
+    display: flex; gap: 2rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .badge { text-align: left; }
+  .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--gold);
+    line-height: 1;
+  }
+  .badge-label {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.2rem;
+  }
+
+  .hero-image {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center top;
+    animation: heroFadeIn 1.2s ease both;
+  }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 20%);
+    z-index: 1;
+  }
+  @keyframes heroFadeIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--brown); color: var(--gold-pale);
+    padding: 0.85rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0 3rem; white-space: nowrap;
+    display: flex; align-items: center; gap: 3rem;
+  }
+  .marquee-item::after { content: '✦'; color: var(--gold); font-size: 0.6rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ABOUT / STORY ── */
+  .section { padding: 7rem 8%; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
+    color: var(--brown); line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 0.95rem; line-height: 1.9; color: var(--muted);
+    font-weight: 300; margin-bottom: 1.2rem;
+  }
+  .about-images {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    position: relative;
+  }
+  .about-images img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block;
+  }
+  .about-images img:first-child {
+    margin-top: 3rem;
+    box-shadow: -6px 6px 30px rgba(0,0,0,0.12);
+  }
+  .about-images img:last-child {
+    margin-top: -3rem;
+    box-shadow: 6px -6px 30px rgba(0,0,0,0.1);
+  }
+
+  /* ── BENEFITS ── */
+  .benefits { background: var(--brown); padding: 7rem 8%; }
+  .benefits .section-label { color: var(--gold-light); }
+  .benefits .section-label::before { background: var(--gold-light); }
+  .benefits .section-title { color: var(--cream); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem; margin-top: 4rem;
+  }
+  .benefit-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 2.5rem 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+  }
+  .benefit-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .benefit-icon {
+    font-size: 2rem; margin-bottom: 1.5rem; display: block;
+  }
+  .benefit-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .benefit-desc {
+    font-size: 0.85rem; line-height: 1.8; color: rgba(250,246,237,0.6);
+    font-weight: 300;
+  }
+  .benefit-number {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: rgba(201,168,76,0.12);
+    line-height: 1;
+  }
+
+  /* ── PRODUCT SHOWCASE ── */
+  .showcase {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    min-height: 85vh; overflow: hidden;
+  }
+  .showcase-image {
+    position: relative; overflow: hidden; background: #111;
+  }
+  .showcase-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.9; transition: transform 0.6s;
+  }
+  .showcase-image:hover img { transform: scale(1.03); }
+  .showcase-content {
+    background: var(--gold-pale);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem;
+  }
+  .showcase-content .section-label { color: var(--brown); }
+  .showcase-content .section-label::before { background: var(--brown); }
+  .showcase-content .section-title { color: var(--brown); }
+  .product-detail {
+    margin-top: 2rem;
+    border-top: 1px solid rgba(61,43,31,0.15);
+    padding-top: 2rem;
+  }
+  .product-detail p {
+    font-size: 0.88rem; line-height: 1.9; color: var(--brown);
+    font-weight: 300; opacity: 0.75;
+  }
+  .product-meta {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid rgba(61,43,31,0.12);
+  }
+  .meta-item { }
+  .meta-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .meta-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--brown); margin-top: 0.2rem; }
+  .showcase-cta {
+    margin-top: 2.5rem;
+    background: var(--brown); color: var(--cream);
+    padding: 1rem 2.5rem; display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; border: 1px solid var(--brown);
+    align-self: flex-start;
+  }
+  .showcase-cta:hover { background: transparent; color: var(--brown); }
+
+  /* ── INGREDIENTS ── */
+  .ingredients { padding: 7rem 8%; text-align: center; }
+  .ingredients .section-label { justify-content: center; }
+  .ingredients .section-label::before { display: none; }
+  .ingredients .section-title { text-align: center; }
+  .ingredients-img {
+    margin: 4rem auto;
+    max-width: 800px; width: 100%;
+    border-radius: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    display: block;
+    aspect-ratio: 16/9; object-fit: cover;
+  }
+  .ingredients-note {
+    font-size: 0.88rem; line-height: 1.9; color: var(--muted);
+    max-width: 600px; margin: 0 auto; font-weight: 300;
+  }
+
+  /* ── HOW TO USE ── */
+  .howto { background: var(--cream); padding: 7rem 8%; }
+  .howto-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .step { position: relative; padding-top: 1rem; }
+  .step::before {
+    content: '';
+    position: absolute; top: 0.7rem; left: 2.5rem; right: 0;
+    height: 1px; background: rgba(201,168,76,0.3);
+    z-index: 0;
+  }
+  .step:last-child::before { display: none; }
+  .step-num {
+    width: 2.5rem; height: 2.5rem; border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: var(--gold); margin-bottom: 1.5rem; position: relative; z-index: 1;
+    background: var(--cream);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; color: var(--brown); margin-bottom: 0.6rem;
+  }
+  .step-desc { font-size: 0.82rem; line-height: 1.8; color: var(--muted); font-weight: 300; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    background: linear-gradient(135deg, var(--brown) 0%, #2C1A0E 100%);
+    padding: 7rem 8%; text-align: center;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300; font-style: italic;
+    color: var(--cream); line-height: 1.5;
+    max-width: 750px; margin: 0 auto 2.5rem;
+  }
+  .testimonial-quote::before { content: '\201C'; color: var(--gold); }
+  .testimonial-quote::after { content: '\201D'; color: var(--gold); }
+  .testimonial-author {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 2rem; letter-spacing: 0.3rem; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 7rem 8%; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .cta-image { position: relative; }
+  .cta-image img {
+    width: 100%; display: block;
+    box-shadow: 16px 16px 0 var(--gold-pale);
+  }
+  .cta-text .section-title { margin-bottom: 1.2rem; }
+  .cta-text p {
+    font-size: 0.92rem; line-height: 1.9; color: var(--muted);
+    font-weight: 300; margin-bottom: 2.5rem;
+  }
+  .cta-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--gold); margin-bottom: 2rem; font-weight: 400;
+  }
+  .cta-price span { font-size: 1rem; color: var(--muted); margin-left: 0.5rem; font-family: 'Jost', sans-serif; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: var(--muted);
+    padding: 3rem 8%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--cream); letter-spacing: 0.12em;
+  }
+  .footer-copy { font-size: 0.72rem; letter-spacing: 0.08em; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted);
+    text-decoration: none; text-transform: uppercase; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { height: 55vw; }
+    .hero-image-overlay { background: linear-gradient(to bottom, var(--cream) 0%, transparent 30%); }
+    .about-grid, .showcase, .cta-section { grid-template-columns: 1fr; }
+    .showcase-image { height: 60vw; }
+    .about-images { max-width: 400px; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .howto-steps { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1rem 4%; }
+    .nav-links { display: none; }
+    .section { padding: 5rem 5%; }
+    .showcase-content { padding: 3rem 5%; }
+    .hero-text { padding: 6rem 5% 3rem; }
+  }
+  @media (max-width: 500px) {
+    .benefits-grid, .howto-steps { grid-template-columns: 1fr; }
+    .hero-badges { flex-wrap: wrap; gap: 1.5rem; }
+    .cta-section { gap: 3rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">KEMIRIANA</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#howto">How to Use</a></li>
+  </ul>
+  <a class="nav-cta" href="#order">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-up visible">
+    <p class="hero-tag">Est. 2024 · Kemiriana Herbals</p>
+    <h1 class="hero-title">Nature's Secret<br>for <em>Radiant</em><br>Hair & Brows</h1>
+    <p class="hero-sub">Pure candlenut oil, cold-pressed from hand-selected Acehnese kemiri nuts. Trusted by thousands for stronger hair, fuller brows, and a healthier scalp.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Shop Now</a>
+      <a href="#benefits" class="btn-ghost">Discover Benefits</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <div class="badge-num">100%</div>
+        <div class="badge-label">Pure & Natural</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">50ml</div>
+        <div class="badge-label">Net Weight</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">0</div>
+        <div class="badge-label">Harmful Additives</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-overlay"></div>
+    <img src="0LjoI.jpg" alt="Kemiriana bottle held in hands">
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Pure Candlenut Oil</div>
+    <div class="marquee-item">Hair Growth Formula</div>
+    <div class="marquee-item">Eyebrow Restoration</div>
+    <div class="marquee-item">Scalp Nourishment</div>
+    <div class="marquee-item">100% Natural</div>
+    <div class="marquee-item">Premium Quality</div>
+    <div class="marquee-item">Pure Candlenut Oil</div>
+    <div class="marquee-item">Hair Growth Formula</div>
+    <div class="marquee-item">Eyebrow Restoration</div>
+    <div class="marquee-item">Scalp Nourishment</div>
+    <div class="marquee-item">100% Natural</div>
+    <div class="marquee-item">Premium Quality</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">From the Heart of<br><em>Aceh's Forests</em></h2>
+      <p>Kemiriana was born from a deep respect for nature's wisdom. Candlenut — known locally as kemiri — has been cherished by generations of Acehnese women as the ultimate secret for luscious, strong hair.</p>
+      <p>We cold-press only the finest selected candlenuts, preserving every drop of their natural richness: omega fatty acids, antioxidants, and essential minerals that breathe life back into tired strands and patchy brows.</p>
+      <p>No fillers. No synthetic fragrances. No shortcuts. Just the pure power of kemiri, bottled with care.</p>
+    </div>
+    <div class="about-images fade-up">
+      <img src="grok-image-a0fd72fd-21d9-4f4e-b590-7dab0e03dfa8.jpg" alt="Candlenuts">
+      <img src="grok-image-0643cca8-bc9d-4fd1-ab6a-15eb76f0234d.jpg" alt="Kemiriana product">
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div style="text-align:center">
+    <p class="section-label" style="justify-content:center">What It Does</p>
+    <h2 class="section-title" style="color:var(--cream)">Three Promises,<br><em style="color:var(--gold-light)">One Bottle</em></h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card fade-up">
+      <span class="benefit-icon">🌱</span>
+      <span class="benefit-number">01</span>
+      <h3 class="benefit-title">Stimulate Growth</h3>
+      <p class="benefit-desc">Highly effective for thinning hair, sparse eyebrows, and beard patches. Active compounds in kemiri awaken dormant follicles and promote new, healthy growth.</p>
+    </div>
+    <div class="benefit-card fade-up">
+      <span class="benefit-icon">🌿</span>
+      <span class="benefit-number">02</span>
+      <h3 class="benefit-title">Deep Nutrition</h3>
+      <p class="benefit-desc">Nourishes the scalp and strengthens hair strands from root to tip. Rich in oleic and linoleic acids that prevent breakage, dryness, and brittleness.</p>
+    </div>
+    <div class="benefit-card fade-up">
+      <span class="benefit-icon">✨</span>
+      <span class="benefit-number">03</span>
+      <h3 class="benefit-title">Natural Shine</h3>
+      <p class="benefit-desc">Restores a healthy, vibrant look to your hair permanently. The oil smooths the cuticle layer, reflecting light for a glossy, salon-fresh finish every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+<section class="showcase" id="product">
+  <div class="showcase-image">
+    <img src="grok-image-0643cca8-bc9d-4fd1-ab6a-15eb76f0234d.jpg" alt="Kemiriana product detail">
+  </div>
+  <div class="showcase-content">
+    <p class="section-label">The Product</p>
+    <h2 class="section-title">Kemiriana<br><em>Minyak Kemiri Asli</em></h2>
+    <div class="product-detail">
+      <p>A pure, golden oil derived from cold-pressed candlenuts. Light enough for daily use, yet potent enough to deliver visible results within weeks. Works on hair, scalp, eyebrows, beard, and lashes.</p>
+    </div>
+    <div class="product-meta">
+      <div class="meta-item">
+        <div class="meta-label">Volume</div>
+        <div class="meta-value">50 ml</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Formula</div>
+        <div class="meta-value">100% Pure</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Since</div>
+        <div class="meta-value">EST. 2024</div>
+      </div>
+    </div>
+    <a href="#order" class="showcase-cta">Order Now</a>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <p class="section-label">The Source</p>
+  <h2 class="section-title">Sourced from <em>Premium</em><br>Acehnese Candlenuts</h2>
+  <img class="ingredients-img fade-up" src="grok-image-a0fd72fd-21d9-4f4e-b590-7dab0e03dfa8.jpg" alt="Premium candlenuts">
+  <p class="ingredients-note">Every batch of Kemiriana starts with hand-selected kemiri nuts from the highlands of Aceh — known for their exceptional oil content and natural potency. Cold-pressed within 48 hours of harvest to lock in maximum nutrients.</p>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto" id="howto">
+  <p class="section-label">Application</p>
+  <h2 class="section-title">How to <em>Use</em></h2>
+  <div class="howto-steps">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <div class="step-title">Cleanse</div>
+      <p class="step-desc">Start with clean, slightly damp hair or a freshly washed scalp for best absorption.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">2</div>
+      <div class="step-title">Apply</div>
+      <p class="step-desc">Use the dropper to apply 3–5 drops directly onto the scalp, brows, or beard area.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">3</div>
+      <div class="step-title">Massage</div>
+      <p class="step-desc">Gently massage in circular motions for 2–3 minutes to stimulate blood circulation.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">4</div>
+      <div class="step-title">Repeat</div>
+      <p class="step-desc">Use nightly before sleep. Visible results typically appear within 3–4 weeks of consistent use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="stars">★★★★★</div>
+  <p class="testimonial-quote">My eyebrows were practically gone after years of over-plucking. After 6 weeks of Kemiriana, they've come back fuller than ever. I can't believe something so simple works this well.</p>
+  <p class="testimonial-author">— Siti R., Jakarta · Verified Customer</p>
+</section>
+
+<!-- CTA / ORDER -->
+<section class="cta-section" id="order">
+  <div class="cta-image fade-up">
+    <img src="IMG-20260407-WA0004.jpg" alt="Kemiriana full product view">
+  </div>
+  <div class="cta-text fade-up">
+    <p class="section-label">Order Today</p>
+    <h2 class="section-title">Experience the<br><em>Transformation</em></h2>
+    <p>Use regularly and let Kemiriana do what nature intended — restore, nourish, and strengthen your hair and brows from within. Each bottle is 50ml of pure, undiluted candlenut oil.</p>
+    <div class="pricing-cards" style="display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2rem">
+      <div style="border:1px solid rgba(201,168,76,0.3);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem">1 Botol</div>
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">Rp 50.000</span>
+            <span style="font-size:0.8rem;color:var(--muted);text-decoration:line-through">Rp 55.000</span>
+            <span style="background:var(--gold);color:#fff;font-size:0.6rem;padding:0.15rem 0.5rem;text-transform:uppercase">Diskon</span>
+          </div>
+        </div>
+        <a href="https://wa.me/6285158322100?text=Halo%2C+saya+mau+pesan+1+botol+Kemiriana" style="background:var(--brown);color:#fff;padding:0.6rem 1.2rem;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none">Pesan</a>
+      </div>
+      <div style="border:1px solid var(--gold);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(201,168,76,0.05);position:relative">
+        <span style="position:absolute;top:-0.6rem;left:1rem;background:var(--gold);color:#fff;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.7rem">★ Best Value</span>
+        <div>
+          <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem">2 Botol – Special Bundle</div>
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">Rp 80.000</span>
+            <span style="font-size:0.8rem;color:var(--muted)">hemat Rp 20.000</span>
+          </div>
+        </div>
+        <a href="https://wa.me/6285158322100?text=Halo%2C+saya+mau+pesan+2+botol+Kemiriana+bundle" style="background:var(--gold);color:#fff;padding:0.6rem 1.2rem;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none">Pesan</a>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="https://wa.me/6285158322100" class="btn-primary" style="display:inline-block">💬 WhatsApp</a>
+      <a href="https://vt.tokopedia.com/t/ZS9FXmER6A8YY-1AGr2/" class="btn-primary" style="display:inline-block;background:var(--gold);border-color:var(--gold)">🛒 TikTok Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KEMIRIANA</div>
+  <p class="footer-copy">© 2024 Kemiriana Herbals. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/kemiriana.official/" target="_blank">Instagram</a>
+    <a href="https://wa.me/6285158322100" target="_blank">WhatsApp</a>
+    <a href="https://www.tiktok.com/@kemiriana.store" target="_blank">TikTok</a>
+    <a href="https://vt.tokopedia.com/t/ZS9FXmER6A8YY-1AGr2/" target="_blank">TikTok Shop</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
